@@ -1,0 +1,15 @@
+# User service: keeps the Corsair K57 keyboard one solid colour (wireless or USB cable).
+# The program polls every 5 s, so cable plug-in, receiver replug and sleep/wake are all handled.
+[Unit]
+Description=Corsair K57 keyboard solid colour (keyboard-keepalive.py)
+After=graphical-session.target
+Conflicts=voice-lights.service
+
+[Service]
+# edit the path to where you cloned the repo; arguments = colour hex, brightness level 1-3
+ExecStart=/usr/bin/python3 -I %h/openrgb-voice-lights/keyboard-keepalive.py 0000FF 3
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

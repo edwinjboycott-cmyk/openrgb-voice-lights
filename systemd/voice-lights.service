@@ -1,0 +1,17 @@
+# User service: the keyboard reacts to your voice and your assistant's state (voice-lights.py).
+# Conflicts with keyboard-blue.service: only one program may drive the keyboard.
+[Unit]
+Description=Keyboard lights react to voice (voice-lights.py)
+After=graphical-session.target pipewire-pulse.service
+Conflicts=keyboard-blue.service
+
+[Service]
+# edit the path to where you cloned the repo
+ExecStart=/usr/bin/python3 -I %h/openrgb-voice-lights/voice-lights.py
+# Environment=VOICE_LIGHTS_IDLE=0000FF
+# Environment=VOICE_LIGHTS_STATE_FILE=%t/voice-lights.state
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

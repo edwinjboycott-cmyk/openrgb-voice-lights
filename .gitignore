@@ -1,0 +1,8 @@
+# OpenRGB binary: download it from https://openrgb.org instead
+*.AppImage
+*.log
+logs/
+__pycache__/
+*.pyc
+venv/
+.venv/

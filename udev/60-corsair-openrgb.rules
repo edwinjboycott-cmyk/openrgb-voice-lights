@@ -1,0 +1,6 @@
+# Let the logged-in user (active seat, via uaccess) talk to Corsair HID devices for OpenRGB.
+# Covers the SLIPSTREAM receiver 1b1c:1ba6 (OpenRGB opens its hidraw interface 1, usage page 0xFF42)
+# and the keyboard itself if it is ever plugged in by USB cable (its own 1b1c:xxxx id).
+# Same match style as OpenRGB's own generated rules; usb-node line dropped (not needed: OpenRGB's
+# Corsair V2 driver uses hidraw).
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1b1c", TAG+="uaccess"

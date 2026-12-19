@@ -1,0 +1,6 @@
+# Let the logged-in user (uaccess) talk to motherboard / case RGB controllers for OpenRGB (case-blue.sh).
+# MSI Mystic Light boards (vendor 1462) and NZXT controllers such as the Smart Device / Hue (vendor 1e71).
+# To be stricter, add ATTRS{idProduct}=="xxxx" for your exact device (see lsusb).
+# Other brands: OpenRGB can print its full rule set with  openrgb --print-udev-rules
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1462", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1e71", TAG+="uaccess"

@@ -1,0 +1,15 @@
+[Unit]
+Description=Motherboard + case lights one solid colour (OpenRGB, case-blue.sh)
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+# give USB/HID devices time to settle after login
+ExecStartPre=/bin/sleep 20
+# edit the path to where you cloned the repo
+ExecStart=%h/openrgb-voice-lights/case-blue.sh 0000FF
+# Environment=OPENRGB=%h/Applications/OpenRGB.AppImage
+# Environment=CASE_LIGHT_DEVICES=MSI|NZXT
+
+[Install]
+WantedBy=default.target
